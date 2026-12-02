@@ -1,22 +1,24 @@
 <?php
 session_start();
-// Recogemos el mensaje de error por GET si existe, o ponemos uno genérico
-$missatge = isset($_GET['msg']) ? htmlspecialchars($_GET['msg']) : "S'ha produït un error inesperat a l'aplicació.";
+$pageTitle = 'Error';
+$missatge = isset($_GET['msg']) && trim($_GET['msg']) !== ''
+    ? htmlspecialchars($_GET['msg'])
+    : "S'ha produït un error inesperat a l'aplicació.";
+
+include 'header.php';
 ?>
-<!DOCTYPE html>
-<html lang="ca">
-<head>
-    <meta charset="UTF-8">
-    <title>Error - ITIC Hub</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-    <div class="container text-center mt-5">
-        <div class="card shadow p-5 mx-auto" style="max-width: 500px;">
+<div class="row justify-content-center my-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="itic-card p-5 text-center">
             <h1 class="text-danger mb-3">⚠️ Error</h1>
-            <p class="lead"><?php echo $missatge; ?></p>
-            <a href="index.php" class="btn btn-primary mt-3">Tornar a l'Inici</a>
+            <p class="lead text-light mb-4"><?php echo $missatge; ?></p>
+            <div class="d-flex justify-content-center gap-2">
+                <a href="index.php" class="btn btn-primary rounded-pill px-4">Tornar a l'Inici</a>
+                <?php if (isset($_SESSION['user_id'])): ?>
+                    <a href="media/index.php" class="btn btn-outline-light rounded-pill px-4">Anar al Catàleg</a>
+                <?php endif; ?>
+            </div>
         </div>
     </div>
-</body>
-</html>
+</div>
+<?php include 'footer.php'; ?>
